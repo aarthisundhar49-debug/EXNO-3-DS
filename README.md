@@ -105,9 +105,67 @@ print(fare_data.skew())
 <img width="422" height="253" alt="Screenshot 2026-11-30 154427" src="https://github.com/user-attachments/assets/81d0cdad-9eb7-4911-b2d8-8f39709791f9" />
 <img width="1248" height="606" alt="Screenshot 2026-11-30 154455" src="https://github.com/user-attachments/assets/875c23ef-96ff-442a-94d9-b96e2fb8c6d6" />
 <img width="487" height="192" alt="Screenshot 2026-11-30 154459" src="https://github.com/user-attachments/assets/317efc71-5a38-4c74-9e60-284fd9af207d" />
+# CODING AND OUTPUT:
+```
+# FEATURE ENCODING - TITANIC DATASET
 
+# Step 1: Import Libraries
+import pandas as pd
+import seaborn as sns
+from sklearn.preprocessing import LabelEncoder, OrdinalEncoder
 
+# Step 2: Load Dataset
+data = sns.load_dataset('titanic')
 
+# Rename sex column as gender
+data.rename(columns={'sex': 'gender'}, inplace=True)
+
+# Step 3: Create a Copy
+encoded_data = data.copy()
+
+# Step 4: Label Encoding
+le = LabelEncoder()
+encoded_data['gender_label'] = le.fit_transform(encoded_data['gender'])
+
+# Step 5: Ordinal Encoding
+oe = OrdinalEncoder(categories=[[1, 2, 3]])
+encoded_data['pclass_ordinal'] = oe.fit_transform(encoded_data[['pclass']])
+
+# Step 6: One-Hot Encoding
+onehot = pd.get_dummies(encoded_data['embarked'], prefix='embarked', dtype=int)
+encoded_data = pd.concat([encoded_data, onehot], axis=1)
+
+# Step 7: Binary Encoding
+gender_num = encoded_data['gender'].map({'female': 1, 'male': 2})
+encoded_data['gender_binary'] = gender_num.apply(lambda x: format(x, '02b'))
+
+# Step 8: Frequency Encoding
+freq = encoded_data['embarked'].value_counts(normalize=True)
+encoded_data['embarked_frequency'] = encoded_data['embarked'].map(freq)
+
+# Step 9: Target Encoding
+target = encoded_data.groupby('gender')['survived'].mean()
+encoded_data['gender_target'] = encoded_data['gender'].map(target)
+
+# Step 10: Count Encoding
+count = encoded_data['embarked'].value_counts()
+encoded_data['embarked_count'] = encoded_data['embarked'].map(count)
+
+# Step 11: Display Results
+print("\nOriginal and Encoded Features:")
+print(encoded_data[
+    ['gender', 'gender_label', 'gender_binary',
+     'pclass', 'pclass_ordinal',
+     'embarked', 'embarked_C', 'embarked_Q', 'embarked_S',
+     'embarked_frequency', 'embarked_count', 'gender_target']
+].head(10))
+# Step 12: Save Dataset
+encoded_data.to_csv('titanic_encoded.csv', index=False)
+
+print("\nEncoded Dataset Saved Successfully!")
+```
+# OUTPUT:
+<img width="630" height="552" alt="Screenshot 2026-11-30 162146" src="https://github.com/user-attachments/assets/05961fed-e8e7-4bc6-b062-45c921445fb9" />
 
 # RESULT:
     Thus the expirement has been excecuted successfully and the results were obtained.
