@@ -101,7 +101,7 @@ plt.show()
 print("\nSkewness Comparison:")
 print(fare_data.skew())
 ```
-## OUTPUT:
+# OUTPUT:
 <img width="422" height="253" alt="Screenshot 2026-11-30 154427" src="https://github.com/user-attachments/assets/81d0cdad-9eb7-4911-b2d8-8f39709791f9" />
 <img width="1248" height="606" alt="Screenshot 2026-11-30 154455" src="https://github.com/user-attachments/assets/875c23ef-96ff-442a-94d9-b96e2fb8c6d6" />
 <img width="487" height="192" alt="Screenshot 2026-11-30 154459" src="https://github.com/user-attachments/assets/317efc71-5a38-4c74-9e60-284fd9af207d" />
