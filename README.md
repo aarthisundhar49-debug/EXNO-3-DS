@@ -21,12 +21,12 @@ Binary encoding converts a category into binary digits. Each binary digit create
 We use this categorical data encoding technique when the features are nominal(do not have any order). In one hot encoding, for each level of a categorical feature, we create a new variable. Each category is mapped with a binary variable containing either 0 or 1. Here, 0 represents the absence, and 1 represents the presence of that category.
 
 # Methods Used for Data Transformation:
-  # 1. FUNCTION TRANSFORMATION
+   1. FUNCTION TRANSFORMATION
 • Log Transformation
 • Reciprocal Transformation
 • Square Root Transformation
 • Square Transformation
-  # 2. POWER TRANSFORMATION
+   2. POWER TRANSFORMATION
 • Boxcox method
 • Yeojohnson method
 
@@ -105,6 +105,7 @@ print(fare_data.skew())
 <img width="422" height="253" alt="Screenshot 2026-11-30 154427" src="https://github.com/user-attachments/assets/81d0cdad-9eb7-4911-b2d8-8f39709791f9" />
 <img width="1248" height="606" alt="Screenshot 2026-11-30 154455" src="https://github.com/user-attachments/assets/875c23ef-96ff-442a-94d9-b96e2fb8c6d6" />
 <img width="487" height="192" alt="Screenshot 2026-11-30 154459" src="https://github.com/user-attachments/assets/317efc71-5a38-4c74-9e60-284fd9af207d" />
+
 # CODING AND OUTPUT:
 ```
 # FEATURE ENCODING - TITANIC DATASET
